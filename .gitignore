@@ -1,0 +1,68 @@
+tags
+.ctags
+*.pdf
+*.pdf.meta
+/Assets/Droid/Scripts/MachineSpecific*
+node_modules
+
+# =============== #
+# Unity generated #
+# =============== #
+[Tt]emp/
+[Oo]bj/
+[Bb]uild
+/[Bb]uilds/
+/[Rr]ecordings/
+/[Ll]ibrary/
+/[Ll]ogs/
+/UserSettings/
+/GeneratedAssets/
+/GeneratedAssets_deleted/
+*_Recovery*
+/PATCHWorkspace/
+sysinfo.txt
+*.stackdump
+/Assets/AssetStoreTools*
+*.apk
+*.unitypackage
+/.utmp/*
+# ===================================== #
+# Visual Studio / MonoDevelop generated #
+# ===================================== #
+[Ee]xported[Oo]bj/
+.vs/
+/*.userprefs
+/*.csproj
+/*.pidb
+*.pidb.meta
+/*.suo
+/*.sln*
+/*.user
+/*.unityproj
+/*.booproj
+.consulo/
+/*.tmp
+/*.svd
+.vsconfig
+
+# ============ #
+# OS generated #
+# ============ #
+.DS_Store*
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+[Tt]humbs.db
+[Dd]esktop.ini
+Corridor/Library/ShaderCache/
+Corridor/Library/metadata/
+
+#*LightingData*
+#*Lightmap*
+#*ReflectionProbe*
+#!/Assets/Indium/Scenes/Game/**
+UserSettings/EditorUserSettings.asset
+.vscode/
+
+.idea
