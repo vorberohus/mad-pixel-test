@@ -3,24 +3,30 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [ExecuteAlways]
-public class InventoryPresenter : MonoBehaviour
+public class InventoryPresenter : GridPresenter
 {
+    [SerializeField] Transform canvasTransform;
     [SerializeField] InventoryConfig inventoryConfig;
-    [SerializeField] RectTransform grid;
-    [SerializeField] RectTransform gridCellsParent;
-    [SerializeField] GridCellPresenter gridCellPrefab;
     [SerializeField] InputActionReference pointerActionRef;
+    [SerializeField] ItemPresenter itemPresenterPrefab;
 
     InputAction _pointerAction;
-    InventoryGrid _inventoryGrid;
-    Vector2 _currentCellSize;
-    Vector2Int _curretGridSize;
-    List<GridCellPresenter> _gridCells = new();
+    Inventory _inventory;
+    bool _isNewInventory;
+
+    readonly List<ItemPresenter> _items = new();
+
+    public void Construct(Inventory inventory)
+    {
+        _inventory = inventory;
+        _isNewInventory = true;
+    }
 
     bool IsLayoutDirty =>
+        _inventory == null ||
+        _isNewInventory ||
         _currentCellSize != inventoryConfig.cellSize ||
-        _curretGridSize != inventoryConfig.gridSize ||
-        _inventoryGrid == null;
+        _curretGridSize != _inventory.Size;
 
     void Awake()
     {
@@ -36,9 +42,6 @@ public class InventoryPresenter : MonoBehaviour
     {
         if (IsLayoutDirty)
         {
-            _currentCellSize = inventoryConfig.cellSize;
-            _curretGridSize = inventoryConfig.gridSize;
-
             UpdateLayout();
         }
 
@@ -55,40 +58,57 @@ public class InventoryPresenter : MonoBehaviour
         TrySetCellColorAtPosition(gridCoords, Color.rebeccaPurple);
     }
 
-    Vector2Int ScreenPointToGridCellCoords(Vector2 screenPoint)
+    void UpdateItems()
     {
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(grid, screenPoint, null, out var pointerUICoords);
-        var adjustedX = pointerUICoords.x + grid.sizeDelta.x * grid.pivot.x;
-        var adjustedY = -pointerUICoords.y + grid.sizeDelta.y * grid.pivot.y;
-        var pointerUIAdjustedTopLeftCoords = new Vector2(adjustedX, adjustedY);
-        var gridX = Mathf.FloorToInt(pointerUIAdjustedTopLeftCoords.x / _currentCellSize.x);
-        var gridY = Mathf.FloorToInt(pointerUIAdjustedTopLeftCoords.y / _currentCellSize.y);
+        for (int i = 0; i < _items.Count; i++)
+            Destroy(_items[i]);
+        _items.Clear();
 
-        var gridCoords = new Vector2Int(gridX, gridY);
-        return gridCoords;
+        foreach (var item in _inventory.AllItems)
+        {
+            var itemPresenter = Instantiate(itemPresenterPrefab, canvasTransform);
+            itemPresenter.Construct(item, inventoryConfig.cellSize);
+            _items.Add(itemPresenter);
+        }
     }
 
     void UpdateLayout()
     {
-        var gridSize = _curretGridSize;
-        var cellSize = _currentCellSize;
+        _currentCellSize = inventoryConfig.cellSize;
 
-        _inventoryGrid = new InventoryGrid(gridSize.x, gridSize.y);
-        grid.sizeDelta = new Vector2(cellSize.x * gridSize.x, cellSize.y * gridSize.y);
+        if (_inventory == null)
+        {
+            _curretGridSize = inventoryConfig.gridSize;
+            _inventory = new Inventory(_curretGridSize.x, _curretGridSize.y);
+        }
+        else
+        {
+            _curretGridSize = _inventory.Size;
+        }
 
         ClearGridCells();
         CreateGridCells();
+
+        if (_isNewInventory)
+        {
+            UpdateItems();
+            _isNewInventory = false;
+        }
     }
 
     bool TryGetCellAtPosition(Vector2Int gridCoords, out GridCellPresenter cell)
     {
         cell = null;
-        if (!_inventoryGrid.AreCoordsInBounds(gridCoords))
+        if (!_inventory.AreCoordsInBounds(gridCoords))
         {
             return false;
         }
 
-        cell = _gridCells[GetCellIndexAtPosition(gridCoords)];
+        var cellIndex = GetCellIndexAtPosition(gridCoords);
+        if (cellIndex >= _gridCells.Count)
+            return false;
+
+        cell = _gridCells[cellIndex];
 
         return true;
     }
@@ -107,21 +127,50 @@ public class InventoryPresenter : MonoBehaviour
 
         return true;
     }
+}
 
-    void CreateGridCells()
+public class GridPresenter : MonoBehaviour
+{
+    [SerializeField] RectTransform grid;
+    [SerializeField] RectTransform gridCellsParent;
+    [SerializeField] GridCellPresenter gridCellPresenterPrefab;
+
+    protected Vector2 _currentCellSize;
+    protected Vector2Int _curretGridSize;
+
+    protected readonly List<GridCellPresenter> _gridCells = new();
+
+    protected Vector2Int ScreenPointToGridCellCoords(Vector2 screenPoint)
+    {
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(grid, screenPoint, null, out var pointerUICoords);
+        var adjustedX = pointerUICoords.x + grid.sizeDelta.x * grid.pivot.x;
+        var adjustedY = -pointerUICoords.y + grid.sizeDelta.y * grid.pivot.y;
+        var pointerUIAdjustedTopLeftCoords = new Vector2(adjustedX, adjustedY);
+        var gridX = Mathf.FloorToInt(pointerUIAdjustedTopLeftCoords.x / _currentCellSize.x);
+        var gridY = Mathf.FloorToInt(pointerUIAdjustedTopLeftCoords.y / _currentCellSize.y);
+
+        var gridCoords = new Vector2Int(gridX, gridY);
+        return gridCoords;
+    }
+
+    protected void CreateGridCells()
     {
         for (int yCoord = 0; yCoord < _curretGridSize.y; yCoord++)
             for (int xCoord = 0; xCoord < _curretGridSize.x; xCoord++)
             {
-                var gridCell = Instantiate(gridCellPrefab, gridCellsParent);
+                var gridCell = Instantiate(gridCellPresenterPrefab, gridCellsParent);
                 gridCell.SetPosition(new Vector2(xCoord * _currentCellSize.x, -yCoord * _currentCellSize.y));
                 gridCell.SetSize(_currentCellSize);
 
                 _gridCells.Add(gridCell);
             }
+
+        var uiSizeX = _curretGridSize.x * _currentCellSize.x;
+        var uiSizeY = _curretGridSize.y * _currentCellSize.y;
+        grid.sizeDelta = new Vector2(uiSizeX, uiSizeY);
     }
 
-    void ClearGridCells()
+    protected void ClearGridCells()
     {
         var childCount = gridCellsParent.childCount;
 #if UNITY_EDITOR        

@@ -1,16 +1,24 @@
 using UnityEngine;
+using UnityEngine.UI;
 
-public class ItemPresenter : MonoBehaviour
+public class ItemPresenter : GridPresenter
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] Image icon;
+    [SerializeField] RectTransform rectTransform;
+
+    Item _item;
+
+    public void Construct(Item item, Vector2 cellSize)
     {
-        
+        _item = item;
+        _currentCellSize = cellSize;
+        _curretGridSize = _item.Proto.size;
+
+        ClearGridCells();
+        CreateGridCells();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void SetTargetPosition()
     {
-        
     }
 }

@@ -8,6 +8,17 @@ public class InventoryConfig : ScriptableObject
     public Vector2Int gridSize;
     public List<ItemProto> itemProtos;
 
+    public Item CreateRandomItem()
+    {
+        return new Item(itemProtos[Random.Range(0, itemProtos.Count)]);
+    }
+
+    public Item CreateItemByName(string name)
+    {
+        var proto = itemProtos.Find((item) => item.name == name);
+        return new Item(proto);
+    }
+
     private void OnValidate()
     {
         gridSize.x = Mathf.Clamp(gridSize.x, 3, 50);
