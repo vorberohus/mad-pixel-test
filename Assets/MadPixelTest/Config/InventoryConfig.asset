@@ -13,20 +13,22 @@ MonoBehaviour:
   m_Name: InventoryConfig
   m_EditorClassIdentifier: Assembly-CSharp::InventoryConfig
   cellSize: {x: 200, y: 200}
-  gridSize: {x: 3, y: 3}
+  gridSize: {x: 3, y: 4}
   itemProtos:
   - name: Knife
     minLevel: 1
-    maxLevel: 1
-    size: {x: 1, y: 1}
+    maxLevel: 3
+    size: {x: 2, y: 1}
     shape:
     - {x: 0, y: 0}
     _spritePerLevel:
     - {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
+    - {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
+    - {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
   - name: Axe
     minLevel: 1
     maxLevel: 3
-    size: {x: 1, y: 1}
+    size: {x: 2, y: 2}
     shape:
     - {x: 0, y: 0}
     _spritePerLevel:
