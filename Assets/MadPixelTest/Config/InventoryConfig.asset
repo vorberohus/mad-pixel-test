@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: InventoryConfig
   m_EditorClassIdentifier: Assembly-CSharp::InventoryConfig
   cellSize: {x: 200, y: 200}
-  gridSize: {x: 3, y: 4}
+  defaultGridSize: {x: 3, y: 3}
   itemProtos:
   - name: Knife
     minLevel: 1
@@ -21,17 +21,49 @@ MonoBehaviour:
     size: {x: 2, y: 1}
     shape:
     - {x: 0, y: 0}
+    - {x: 1, y: 0}
     _spritePerLevel:
-    - {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
-    - {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
-    - {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
+    - {fileID: 21300000, guid: 3c9c9ae42795e1e4a9278c8af7667d3c, type: 3}
+    - {fileID: 21300000, guid: e9e22ac3623f78741b873cb17943e840, type: 3}
+    - {fileID: 21300000, guid: 2a8ea6617e91912478ae6f9a6f931034, type: 3}
   - name: Axe
     minLevel: 1
     maxLevel: 3
     size: {x: 2, y: 2}
     shape:
     - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 1, y: 1}
     _spritePerLevel:
-    - {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
-    - {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
-    - {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
+    - {fileID: 21300000, guid: b3e16c8f0b196624688f4159983a3096, type: 3}
+    - {fileID: 21300000, guid: 92f77ecd1431aea48a161dc722eb05ef, type: 3}
+    - {fileID: 21300000, guid: a6c1c778ba1c79848ad5793a2d527e53, type: 3}
+  - name: Sword
+    minLevel: 1
+    maxLevel: 3
+    size: {x: 1, y: 2}
+    shape:
+    - {x: 0, y: 0}
+    - {x: 0, y: 1}
+    _spritePerLevel:
+    - {fileID: 21300000, guid: 5be6c6f7df791384abea07caa5de7edb, type: 3}
+    - {fileID: 21300000, guid: f1176112450e1f34e834a61af80bf461, type: 3}
+    - {fileID: 21300000, guid: 60be678649c77f24fa56d2585714f366, type: 3}
+  - name: Boomerang
+    minLevel: 1
+    maxLevel: 3
+    size: {x: 2, y: 2}
+    shape:
+    - {x: 1, y: 0}
+    - {x: 0, y: 1}
+    - {x: 1, y: 1}
+    _spritePerLevel:
+    - {fileID: 21300000, guid: 68307603dd1771840975ef7015532005, type: 3}
+    - {fileID: 21300000, guid: 97ca818d6ae7b3843b0b7c0afdba5267, type: 3}
+    - {fileID: 21300000, guid: 098b34b496f977e45ae0c038b5de5750, type: 3}
+  debugLevelColors:
+  - {r: 0.66193485, g: 0.7467876, b: 0.8018868, a: 0.2509804}
+  - {r: 0.78655237, g: 0.08802067, b: 0.8113208, a: 0.2509804}
+  - {r: 0.010416508, g: 1, b: 0, a: 0.2509804}
+  - {r: 0.17193219, g: 0.08235292, b: 0.6313726, a: 0.2509804}
+  itemSnapAnimationTime: 0.5
