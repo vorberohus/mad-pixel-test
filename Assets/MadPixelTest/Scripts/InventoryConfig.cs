@@ -4,9 +4,13 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "InventoryConfig", menuName = "GameConfig/Inventory", order = 1)]
 public class InventoryConfig : ScriptableObject
 {
+    [Header("Dimentions")]
     public Vector2 cellSize;
-    public Vector2Int gridSize;
+    public Vector2Int defaultGridSize;
+    [Header("Items")]
     public List<ItemProto> itemProtos;
+    public List<Color> debugLevelColors;
+    public float itemSnapAnimationTime;
 
     public Item CreateRandomItem()
     {
@@ -21,8 +25,8 @@ public class InventoryConfig : ScriptableObject
 
     private void OnValidate()
     {
-        gridSize.x = Mathf.Clamp(gridSize.x, 3, 50);
-        gridSize.y = Mathf.Clamp(gridSize.y, 3, 50);
+        defaultGridSize.x = Mathf.Clamp(defaultGridSize.x, 3, 50);
+        defaultGridSize.y = Mathf.Clamp(defaultGridSize.y, 3, 50);
 
         itemProtos ??= new List<ItemProto>();
         foreach (var itemProto in itemProtos)

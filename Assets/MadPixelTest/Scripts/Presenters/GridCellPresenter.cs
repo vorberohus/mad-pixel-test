@@ -8,7 +8,10 @@ public class GridCellPresenter : MonoBehaviour
 
     public void SetPosition(Vector2 newPosition)
     {
-        rectTransform.anchoredPosition = newPosition;
+        var sizeDelta = rectTransform.sizeDelta;
+        var pivot = rectTransform.pivot;
+
+        rectTransform.anchoredPosition = newPosition;// + new Vector2(sizeDelta.x, -sizeDelta.y);
     }
 
     public void SetSize(Vector2 newSize)
